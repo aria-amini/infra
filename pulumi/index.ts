@@ -39,6 +39,17 @@ path "${kv.path}/data/cocochef/development" {
 `,
 });
 
+// The Minecraft server runs on a home machine, not Railway, so it has no
+// AppRole. Its host token (`mise run dev-token minecraft`) reads only this.
+new vault.Policy("minecraft-host", {
+  name: "minecraft-host",
+  policy: pulumi.interpolate`
+path "${kv.path}/data/minecraft/production" {
+  capabilities = ["read"]
+}
+`,
+});
+
 const approle = new vault.AuthBackend("approle", {
   type: "approle",
   path: "approle",

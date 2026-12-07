@@ -9,7 +9,8 @@ app=${1:-}
 case "$app" in
   "") out=${OPENBAO_DEV_ENV:-$HOME/.config/openbao/.env.dev}; token_name=OPENBAO_TOKEN; policies=(-policy=dev) ;;
   cocochef) out=${OPENBAO_DEV_ENV:-$HOME/.config/openbao/cocochef/.env.dev}; token_name=OPENBAO_APP_TOKEN; policies=(-policy=dev -policy=cocochef-dev) ;;
-  *) echo "usage: mise run dev-token [cocochef]" >&2; exit 1 ;;
+  minecraft) out=${OPENBAO_DEV_ENV:-$HOME/.config/openbao/minecraft/.env.host}; token_name=OPENBAO_APP_TOKEN; policies=(-policy=minecraft-host) ;;
+  *) echo "usage: mise run dev-token [cocochef|minecraft]" >&2; exit 1 ;;
 esac
 
 secrets=$(pulumi env open "$esc_env" --format json)
@@ -31,4 +32,4 @@ mkdir -p "$(dirname "$out")"
   printf 'OPENBAO_ADDR=%s\n%s=%s\n' "$BAO_ADDR" "$token_name" "$dev" >"$out.tmp"
   mv "$out.tmp" "$out"
 )
-echo "Wrote $out (30 days${app:+, with $app development access})" >&2
+echo "Wrote $out (30 days${app:+, with $app access})" >&2
