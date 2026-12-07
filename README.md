@@ -40,6 +40,7 @@ Values live in the KV mount `secret`:
 |---|---|
 | `secret/<app>/production`, `secret/<app>/preview` | that app's matching Railway environments |
 | `secret/shared/production`, `secret/shared/preview` | every app's matching environments |
+| `secret/minecraft/production` | the Minecraft server's home machine (`dev-token minecraft`) |
 | `secret/shared/development` | dev machines (`dev-token`); the development Google OAuth client lives here |
 
 Type values into the OpenBao UI yourself: they never go through git, Pulumi or a
@@ -105,6 +106,12 @@ For Cocochef, after its development policy has been applied, run
 `mise run dev-token cocochef` to write a separate token to
 `~/.config/openbao/cocochef/.env.dev`. It can also read
 `secret/cocochef/development`; the shared token remains unchanged.
+
+The Minecraft server runs on a home machine rather than Railway. On that
+machine, `mise run dev-token minecraft` writes
+`~/.config/openbao/minecraft/.env.host` with a token that reads only
+`secret/minecraft/production`. The server keeps its last resolved `.env`, so it
+still starts if the token lapses; rerun the task to refresh it.
 
 It reads the admin password from ESC (so it needs a Pulumi login that can open
 `aria-amini/platform/bootstrap`), mints an orphaned token on the `dev` policy,
